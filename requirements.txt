@@ -1,0 +1,39 @@
+# ============================================================================
+# REQUIRED DEPENDENCIES - Install these to run the project
+# ============================================================================
+# Installation command: pip install -r requirements.txt
+#
+# These are the minimum required packages to run generate_dataset.py
+
+pandas>=2.0.0       # DataFrame operations and CSV export
+                    # Used for: Storing and manipulating the dataset
+
+numpy>=1.24.0       # Numerical operations and advanced random sampling
+                    # Used for: Random number generation (alternative to random module)
+
+tqdm>=4.65.0        # Progress bars for long-running loops
+                    # Used for: Showing progress during 100k sentence generation
+
+
+# ============================================================================
+# OPTIONAL DEPENDENCIES - Uncomment these if you need them
+# ============================================================================
+# These packages are NOT required for basic functionality but can be useful
+
+# For advanced text processing (if you want to validate grammar or tokenize):
+# nltk>=3.8.0       # Natural Language Toolkit
+# spacy>=3.5.0      # Advanced NLP library
+
+# For data analysis and visualization (if you want to analyze your dataset):
+# matplotlib>=3.7.0  # Plotting library for visualizations
+# seaborn>=0.12.0    # Statistical data visualization
+# jupyter>=1.0.0     # Interactive notebooks for exploration
+
+
+# ============================================================================
+# INSTALLATION INSTRUCTIONS
+# ============================================================================
+# 1. Make sure you have Python 3.8+ installed
+# 2. Open terminal and navigate to this directory
+# 3. Run: pip install -r requirements.txt
+# 4. If you want optional packages, uncomment them above and re-run the command
