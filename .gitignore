@@ -50,3 +50,10 @@ wheels/
 # Large files
 *.zip
 *.tar.gz
+
+# IDE configs
+.claude/
+
+# Temp/test files
+test_*.py
+test_*.json

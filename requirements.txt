@@ -1,39 +1,66 @@
 # ============================================================================
-# REQUIRED DEPENDENCIES - Install these to run the project
+# EMOTION CLASSIFIER - COMPLETE DEPENDENCIES
 # ============================================================================
-# Installation command: pip install -r requirements.txt
-#
-# These are the minimum required packages to run generate_dataset.py
-
-pandas>=2.0.0       # DataFrame operations and CSV export
-                    # Used for: Storing and manipulating the dataset
-
-numpy>=1.24.0       # Numerical operations and advanced random sampling
-                    # Used for: Random number generation (alternative to random module)
-
-tqdm>=4.65.0        # Progress bars for long-running loops
-                    # Used for: Showing progress during 100k sentence generation
-
+# Installation: pip install -r requirements.txt
+# Python 3.8+ required
 
 # ============================================================================
-# OPTIONAL DEPENDENCIES - Uncomment these if you need them
+# CORE DEPENDENCIES - Required for all components
 # ============================================================================
-# These packages are NOT required for basic functionality but can be useful
 
-# For advanced text processing (if you want to validate grammar or tokenize):
-# nltk>=3.8.0       # Natural Language Toolkit
-# spacy>=3.5.0      # Advanced NLP library
+# Data Processing
+pandas>=2.0.0           # DataFrame operations, CSV handling
+numpy>=1.24.0           # Numerical operations, array handling
 
-# For data analysis and visualization (if you want to analyze your dataset):
-# matplotlib>=3.7.0  # Plotting library for visualizations
-# seaborn>=0.12.0    # Statistical data visualization
-# jupyter>=1.0.0     # Interactive notebooks for exploration
+# Text Processing
+nltk>=3.8.0             # Natural Language Toolkit, tokenization
+gensim>=4.3.0           # Word2Vec embeddings
 
+# Deep Learning
+tensorflow>=2.12.0      # Neural network classifier
+keras>=2.12.0           # High-level neural network API
+
+# Machine Learning
+scikit-learn>=1.2.0     # Model evaluation, preprocessing
+
+# Visualization
+matplotlib>=3.7.0       # Plotting, charts
+seaborn>=0.12.0         # Statistical visualizations
+
+# Utilities
+tqdm>=4.65.0            # Progress bars
+
+# ============================================================================
+# WEB APPLICATION DEPENDENCIES
+# ============================================================================
+
+# Web Framework
+Flask>=2.3.0            # Web server for emotion detection app
+Werkzeug>=2.3.0         # WSGI utilities for Flask
+
+# API Dependencies
+openai>=1.0.0           # For Deepinfra API (dataset generation)
+requests>=2.31.0        # HTTP requests
+
+# ============================================================================
+# OPTIONAL - DEPLOYMENT (uncomment if deploying)
+# ============================================================================
+
+# gunicorn>=21.0.0      # Production WSGI server
+# python-dotenv>=1.0.0  # Environment variable management
 
 # ============================================================================
 # INSTALLATION INSTRUCTIONS
 # ============================================================================
-# 1. Make sure you have Python 3.8+ installed
-# 2. Open terminal and navigate to this directory
-# 3. Run: pip install -r requirements.txt
-# 4. If you want optional packages, uncomment them above and re-run the command
+# 1. Create virtual environment (recommended):
+#    python -m venv venv
+#    source venv/bin/activate  # On Windows: venv\Scripts\activate
+#
+# 2. Install dependencies:
+#    pip install -r requirements.txt
+#
+# 3. Download NLTK data (required):
+#    python -c "import nltk; nltk.download('punkt'); nltk.download('punkt_tab')"
+#
+# 4. Verify installation:
+#    python -c "import flask, tensorflow, gensim, nltk; print('✅ All imports successful!')"
