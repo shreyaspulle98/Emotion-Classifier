@@ -28,7 +28,7 @@ print("DEBUG: About to load dataset...")
 
 # Load the dataset
 print("\n[1/9] Loading dataset...")
-df = pd.read_csv('data/emotion_dataset_100k_clean.csv')
+df = pd.read_csv('data/emotion_dataset_v5_clean.csv')
 print(f"✅ Loaded {len(df)} samples")
 
 # Using full dataset for training
@@ -43,7 +43,7 @@ print(f"✅ Train: {len(train_df)}, Val: {len(val_df)}, Test: {len(test_df)}")
 
 # Load the trained Word2Vec model
 print("\n[3/9] Loading Word2Vec model...")
-w2v_model = Word2Vec.load('models/word2vec.model')
+w2v_model = Word2Vec.load('models/word2vec_optimized.model')
 vector_size = w2v_model.wv.vector_size
 print(f"✅ Loaded! Vector size: {vector_size}")
 

@@ -20,8 +20,8 @@ app = Flask(__name__)
 print("Loading emotion classification models...")
 
 try:
-    # Load Word2Vec model
-    w2v_model = Word2Vec.load('models/word2vec.model')
+    # Load Word2Vec model (optimized version)
+    w2v_model = Word2Vec.load('models/word2vec_optimized.model')
 
     # Load neural network classifier (without compile to avoid optimizer issues)
     classifier = keras.models.load_model('models/best_model.keras', compile=False)
@@ -41,7 +41,7 @@ except Exception as e:
     print("Please run the training scripts first (02-06.py files)")
     MODELS_LOADED = False
 
-# Emotion colors and emojis for UI
+# Emotion colors and emojis for UI (20 emotions)
 EMOTION_CONFIG = {
     'happiness': {
         'color': '#FFD700',
@@ -58,30 +58,20 @@ EMOTION_CONFIG = {
         'emoji': 'O_O',
         'gradient': 'linear-gradient(135deg, #9370DB, #8A2BE2)'
     },
-    'embarrassment': {
-        'color': '#FF69B4',
-        'emoji': '>///<',
-        'gradient': 'linear-gradient(135deg, #FF69B4, #FF1493)'
+    'anger': {
+        'color': '#DC143C',
+        'emoji': '>:(',
+        'gradient': 'linear-gradient(135deg, #DC143C, #B22222)'
     },
     'disgust': {
         'color': '#8B4513',
         'emoji': 'X_X',
         'gradient': 'linear-gradient(135deg, #8B4513, #A0522D)'
     },
-    'drive': {
-        'color': '#FF4500',
-        'emoji': '>:)',
-        'gradient': 'linear-gradient(135deg, #FF4500, #FF6347)'
-    },
     'surprise': {
         'color': '#FFD700',
         'emoji': ':O',
         'gradient': 'linear-gradient(135deg, #FFD700, #FFFF00)'
-    },
-    'loneliness': {
-        'color': '#708090',
-        'emoji': '...',
-        'gradient': 'linear-gradient(135deg, #708090, #778899)'
     },
     'love': {
         'color': '#FF1493',
@@ -92,6 +82,66 @@ EMOTION_CONFIG = {
         'color': '#FF6347',
         'emoji': '!!!',
         'gradient': 'linear-gradient(135deg, #FF6347, #FF4500)'
+    },
+    'embarrassment': {
+        'color': '#FF69B4',
+        'emoji': '>///<',
+        'gradient': 'linear-gradient(135deg, #FF69B4, #FF1493)'
+    },
+    'loneliness': {
+        'color': '#708090',
+        'emoji': '...',
+        'gradient': 'linear-gradient(135deg, #708090, #778899)'
+    },
+    'anxiety': {
+        'color': '#9370DB',
+        'emoji': ':S',
+        'gradient': 'linear-gradient(135deg, #9370DB, #7B68EE)'
+    },
+    'frustration': {
+        'color': '#FF8C00',
+        'emoji': '>:|',
+        'gradient': 'linear-gradient(135deg, #FF8C00, #FFA500)'
+    },
+    'guilt': {
+        'color': '#696969',
+        'emoji': ':/',
+        'gradient': 'linear-gradient(135deg, #696969, #808080)'
+    },
+    'disappointment': {
+        'color': '#6A5ACD',
+        'emoji': ':-/',
+        'gradient': 'linear-gradient(135deg, #6A5ACD, #7B68EE)'
+    },
+    'jealousy': {
+        'color': '#2E8B57',
+        'emoji': ':-|',
+        'gradient': 'linear-gradient(135deg, #2E8B57, #3CB371)'
+    },
+    'gratitude': {
+        'color': '#98FB98',
+        'emoji': '^_^',
+        'gradient': 'linear-gradient(135deg, #98FB98, #90EE90)'
+    },
+    'pride': {
+        'color': '#FFD700',
+        'emoji': 'B)',
+        'gradient': 'linear-gradient(135deg, #FFD700, #DAA520)'
+    },
+    'relief': {
+        'color': '#87CEEB',
+        'emoji': '*phew*',
+        'gradient': 'linear-gradient(135deg, #87CEEB, #87CEFA)'
+    },
+    'hope': {
+        'color': '#FFA07A',
+        'emoji': ':)',
+        'gradient': 'linear-gradient(135deg, #FFA07A, #FA8072)'
+    },
+    'confusion': {
+        'color': '#D3D3D3',
+        'emoji': '???',
+        'gradient': 'linear-gradient(135deg, #D3D3D3, #C0C0C0)'
     },
 }
 

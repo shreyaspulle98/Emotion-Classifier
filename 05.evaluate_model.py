@@ -20,11 +20,21 @@ print("="*50)
 # Load all saved models
 print("\nLoading models...")
 # Load Word2Vec
-w2v_model = Word2Vec.load('models/word2vec.model')
+w2v_model = Word2Vec.load('models/word2vec_optimized.model')
 
-# Load neural network classifier
-# keras.models.load_model() = Load a saved Keras model
-classifier = keras.models.load_model('models/best_model.keras')
+# Instead of loading the saved model, recreate the architecture
+print("Recreating model architecture...")
+
+# Get the number of classes from the label encoder
+with open('models/label_encoder.pkl', 'rb') as f:
+    label_encoder = pickle.load(f)
+
+num_classes = len(label_encoder.classes_)
+vector_size = w2v_model.wv.vector_size
+
+# Load the full model but skip compilation
+classifier = keras.models.load_model('models/best_model.keras', compile=False)
+print("✅ Model loaded successfully!")
 
 # Load label encoder
 # 'rb' = Read in binary mode
@@ -46,7 +56,7 @@ def sentence_to_vector(sentence, model):
 
 # Load the full dataset
 print("Loading full dataset...")
-df = pd.read_csv('data/emotion_dataset_100k_clean.csv')
+df = pd.read_csv('data/emotion_dataset_v5_clean.csv')
 
 # Recreate the EXACT same split as training
 print("Recreating train/val/test split...")

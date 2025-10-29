@@ -81,9 +81,9 @@ def preprocess_text(text):
 
 # Load the raw datasets
 print("Loading datasets...")
-train_df = pd.read_csv('data/emotion_dataset_100k.csv')
-val_df = pd.read_csv('data/emotion_dataset_100k.csv')
-test_df = pd.read_csv('data/emotion_dataset_100k.csv')
+train_df = pd.read_csv('data/emotion_dataset_v5.csv')
+val_df = pd.read_csv('data/emotion_dataset_v5.csv')
+test_df = pd.read_csv('data/emotion_dataset_v5.csv')
 
 # Apply preprocessing to all texts
 print("Preprocessing text...")
@@ -114,9 +114,9 @@ for i in range(3):
 
 # Save cleaned data to new CSV files
 print("\nSaving preprocessed data...")
-train_df.to_csv('data/emotion_dataset_100k_clean.csv', index=False)
-val_df.to_csv('data/emotion_dataset_100k_clean.csv', index=False)
-test_df.to_csv('data/emotion_dataset_100k_clean.csv', index=False)
+train_df.to_csv('data/emotion_dataset_v5_clean.csv', index=False)
+val_df.to_csv('data/emotion_dataset_v5_clean.csv', index=False)
+test_df.to_csv('data/emotion_dataset_v5_clean.csv', index=False)
 
 print(f"\n✅ Preprocessing complete!")
 print(f"Train samples: {len(train_df)}")

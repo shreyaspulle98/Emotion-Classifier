@@ -15,10 +15,10 @@ import string  # Punctuation
 print("Loading models...")
 
 # Load Word2Vec model
-w2v_model = Word2Vec.load('models/word2vec.model')
+w2v_model = Word2Vec.load('models/word2vec_optimized.model')
 
 # Load neural network classifier
-classifier = keras.models.load_model('models/best_model.keras')
+classifier = keras.models.load_model('models/best_model.keras', compile=False)
 
 # Load label encoder
 with open('models/label_encoder.pkl', 'rb') as f:

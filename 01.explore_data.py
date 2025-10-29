@@ -2,7 +2,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-train_df = pd.read_csv("data/emotion_dataset_100k.csv")
+train_df = pd.read_csv("data/emotion_dataset_v5.csv")
 
 print("="*50)
 print("DATASET OVERVIEW")

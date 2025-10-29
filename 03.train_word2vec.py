@@ -9,7 +9,7 @@ print("TRAINING WORD2VEC MODEL")
 print("="*50)
 
 # Load cleaned training data
-train_df = pd.read_csv('data/emotion_dataset_100k_clean.csv')
+train_df = pd.read_csv('data/emotion_dataset_v5_clean.csv')
 
 print(f"\nLoading {len(train_df)} training samples...")
 
@@ -41,12 +41,12 @@ print("  - Epochs: 20")
 start_time = time.time()
 w2v_model = Word2Vec(
     sentences=tokenized_sentences,
-    vector_size=200,        # Each word becomes a 200-dimensional vector
-    window=5,              # Look 5 words left and right for context
-    min_count=2,            # Ignore words appearing less than 2 times
+    vector_size=300,        # Each word becomes a 300-dimensional vector
+    window=10,              # Look 5 words left and right for context
+    min_count=1,            # Ignore words appearing less than 2 times
     workers=10,             # Use 10 CPU cores for training
     sg=1,                   # 0 = CBOW, 1 = Skip-gram
-    epochs=20,              # Train for 20 iterations
+    epochs=50,              # Train for 20 iterations
     seed=42                 # For reproducibility
 )
 
